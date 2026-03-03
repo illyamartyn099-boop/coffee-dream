@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coffee Dream | Ultra Luxury</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+font-family:'Montserrat', sans-serif;
+background:#0f0f0f;
+color:#fff;
+overflow-x:hidden;
+}
+
+/* ================= HERO ================= */
+
+header{
+position:relative;
+height:100vh;
+background:
+linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.75)),
+url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=1920&q=80');
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+overflow:hidden;
+}
+
+canvas{
+position:absolute;
+top:0;
+left:0;
+z-index:1;
+}
+
+.glass{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(18px);
+border:1px solid rgba(255,215,0,0.25);
+padding:60px;
+border-radius:30px;
+box-shadow:0 0 50px rgba(255,215,0,0.2);
+z-index:2;
+max-width:750px;
+}
+
+/* GOLD SHINE TEXT */
+header h1{
+font-family:'Playfair Display', serif;
+font-size:65px;
+letter-spacing:4px;
+margin-bottom:20px;
+
+background:linear-gradient(
+90deg,
+#c6a45c 0%,
+#f5d27a 25%,
+#ffffff 50%,
+#f5d27a 75%,
+#c6a45c 100%
+);
+
+background-size:200% auto;
+color:transparent;
+-webkit-background-clip:text;
+background-clip:text;
+
+animation:shine 4s linear infinite;
+}
+
+@keyframes shine{
+0%{background-position:-200% center;}
+100%{background-position:200% center;}
+}
+
+header p{
+font-size:18px;
+margin-bottom:30px;
+color:#ddd;
+}
+
+.btn{
+padding:15px 40px;
+background:linear-gradient(45deg,#c6a45c,#f5d27a);
+color:#111;
+text-decoration:none;
+font-weight:600;
+border-radius:40px;
+transition:0.3s;
+display:inline-block;
+}
+
+.btn:hover{
+transform:scale(1.08);
+box-shadow:0 0 25px rgba(255,215,0,0.8);
+}
+
+/* ================= SECTION ================= */
+
+section{
+padding:100px 8%;
+text-align:center;
+}
+
+h2{
+font-family:'Playfair Display', serif;
+font-size:42px;
+margin-bottom:60px;
+color:#f5d27a;
+}
+
+.glass-section{
+background:rgba(255,255,255,0.04);
+backdrop-filter:blur(10px);
+border-radius:30px;
+padding:50px;
+box-shadow:0 0 30px rgba(255,215,0,0.1);
+}
+
+/* ================= MENU ================= */
+
+.menu{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:35px;
+}
+
+.card{
+background:rgba(255,255,255,0.05);
+border-radius:20px;
+overflow:hidden;
+transition:0.4s;
+border:1px solid rgba(255,215,0,0.15);
+}
+
+.card:hover{
+transform:translateY(-12px);
+box-shadow:0 0 30px rgba(255,215,0,0.5);
+}
+
+.card img{
+width:100%;
+height:240px;
+object-fit:cover;
+}
+
+.card h3{
+padding:20px;
+font-family:'Playfair Display', serif;
+font-size:20px;
+}
+
+/* ================= REVIEWS ================= */
+
+form{
+max-width:500px;
+margin:0 auto 40px auto;
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+input, textarea{
+padding:12px;
+border:none;
+border-radius:12px;
+background:rgba(255,255,255,0.1);
+color:#fff;
+}
+
+textarea{resize:none;}
+
+button{
+padding:12px;
+background:linear-gradient(45deg,#c6a45c,#f5d27a);
+border:none;
+border-radius:25px;
+cursor:pointer;
+font-weight:bold;
+transition:0.3s;
+}
+
+button:hover{
+box-shadow:0 0 20px rgba(255,215,0,0.6);
+}
+
+.stars{
+display:flex;
+justify-content:center;
+flex-direction:row-reverse;
+gap:5px;
+}
+
+.stars input{display:none;}
+
+.stars label{
+font-size:28px;
+color:#555;
+cursor:pointer;
+}
+
+.stars input:checked ~ label,
+.stars label:hover,
+.stars label:hover ~ label{
+color:#f5d27a;
+}
+
+.review-item{
+background:rgba(255,255,255,0.05);
+padding:15px;
+margin-bottom:15px;
+border-radius:15px;
+text-align:left;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+padding:30px;
+text-align:center;
+background:#000;
+color:#aaa;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:768px){
+header{
+background-attachment:scroll;
+}
+header h1{font-size:38px;}
+.glass{padding:30px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<canvas id="particles"></canvas>
+
+<div class="glass">
+<h1>Coffee Dream</h1>
+<p>Елітна кавʼярня з ароматом свіжообсмажених зерен</p>
+<a href="#menu" class="btn">Переглянути меню</a>
+</div>
+</header>
+
+<!-- MENU -->
+<section id="menu">
+<h2>Наші десерти</h2>
+<div class="glass-section">
+<div class="menu">
+
+<div class="card">
+<img src="https://images.prom.ua/4102103489_w640_h640_tort-uzhgorod-510g.jpg">
+<h3>Ужгородський торт</h3>
+</div>
+
+<div class="card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcXVVyhYDk1HgcWQsD0ZBpzYxS5iMXqAqOig&s">
+<h3>Торт Наполеон</h3>
+</div>
+
+<div class="card">
+<img src="https://images.glavred.info/2019_11/1574697743-8382.png?r=882182">
+<h3>Торт Спартак</h3>
+</div>
+
+<div class="card">
+<img src="https://lifehacker.ru/wp-content/uploads/2022/11/shutterstock_2154067297_1668017816-scaled.jpg">
+<h3>Торт Медовик</h3>
+</div>
+
+<div class="card">
+<img src="https://img-global.cpcdn.com/recipes/5a2e3c41b6f831da/1280x1280sq80/photo.webp">
+<h3>Закарпатські кіфлики</h3>
+</div>
+
+<div class="card">
+<img src="https://img.tsn.ua/cached/007/tsn-0b4bc102/thumbs/1200x630/fd/58/045e6fa57f8d0832c465515113e958fd.png">
+<h3>Еклери</h3>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- LOCATION -->
+<section>
+<h2>Місцезнаходження</h2>
+<div class="glass-section">
+<p>📍 Завітайте до нас у Coffee Dream</p>
+<a class="btn" href="https://maps.app.goo.gl/tH6voEWnSzvVpZ5cA" target="_blank">
+Відкрити в Google Maps
+</a>
+</div>
+</section>
+
+<!-- REVIEWS -->
+<section>
+<h2>Відгуки гостей</h2>
+<div class="glass-section">
+
+<form id="reviewForm">
+<input type="text" id="name" placeholder="Ваше імʼя" required>
+
+<div class="stars">
+<input type="radio" id="star5" name="rating" value="5"><label for="star5">★</label>
+<input type="radio" id="star4" name="rating" value="4"><label for="star4">★</label>
+<input type="radio" id="star3" name="rating" value="3"><label for="star3">★</label>
+<input type="radio" id="star2" name="rating" value="2"><label for="star2">★</label>
+<input type="radio" id="star1" name="rating" value="1"><label for="star1">★</label>
+</div>
+
+<textarea id="comment" rows="4" placeholder="Ваш відгук..." required></textarea>
+<button type="submit">Відправити</button>
+</form>
+
+<div id="reviewsList"></div>
+
+</div>
+</section>
+
+<footer>
+© 2026 Coffee Dream | Ultra Luxury Edition
+</footer>
+
+<script>
+/* GOLD PARTICLES */
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+for(let i=0;i<100;i++){
+particles.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*2,
+d:Math.random()*1.5
+});
+}
+
+function draw(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="rgba(255,215,0,0.8)";
+ctx.beginPath();
+for(let p of particles){
+ctx.moveTo(p.x,p.y);
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2,true);
+}
+ctx.fill();
+update();
+}
+
+function update(){
+for(let p of particles){
+p.y+=p.d;
+if(p.y>canvas.height){
+p.y=0;
+p.x=Math.random()*canvas.width;
+}
+}
+}
+
+setInterval(draw,30);
+
+/* REVIEWS STORAGE */
+const form=document.getElementById("reviewForm");
+const list=document.getElementById("reviewsList");
+
+function loadReviews(){
+const reviews=JSON.parse(localStorage.getItem("reviews"))||[];
+list.innerHTML="";
+reviews.forEach(r=>{
+list.innerHTML+=`
+<div class="review-item">
+<strong>${r.name}</strong><br>
+${"★".repeat(r.rating)}<br>
+${r.comment}
+</div>`;
+});
+}
+
+form.addEventListener("submit",e=>{
+e.preventDefault();
+const name=document.getElementById("name").value;
+const rating=document.querySelector('input[name="rating"]:checked');
+const comment=document.getElementById("comment").value;
+
+if(!rating){alert("Оберіть рейтинг!");return;}
+
+const review={name,rating:rating.value,comment};
+const reviews=JSON.parse(localStorage.getItem("reviews"))||[];
+reviews.push(review);
+localStorage.setItem("reviews",JSON.stringify(reviews));
+
+form.reset();
+loadReviews();
+});
+
+loadReviews();
+</script>
+
+</body>
+</html>
